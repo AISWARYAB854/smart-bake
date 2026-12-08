@@ -19,6 +19,16 @@ Use `manage.py` to run this Django project. The earlier `app.py` Flask prototype
 
 ## Verify
 
+## Render deployment
+
+Build command: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
+
+Start command for the sample SQLite preview: `python manage.py migrate --noinput && python manage.py seed_demo && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+
+WhiteNoise serves the collected CSS and admin assets. SQLite data and uploaded media need persistent storage for durable hosting; a service restart or redeploy on ephemeral storage can reset them.
+
+## Local checks
+
 To refresh the included sample catalogue, run ` .\venv\Scripts\python.exe manage.py seed_demo --refresh`.
 This updates the ten named sample products and hides the legacy Black Forest duplicate, while keeping uploaded photos and other products. Prices and portion sizes are illustrative; replace them with your bakery's verified details before using the catalogue for customers.
 
