@@ -1,0 +1,47 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover cakes for birthdays, celebrations and everyday sweet moments at Smart Bake.">
+    <title>Smart Bake | Cakes for every celebration</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navigation">
+        <a class="brand" href="{% url 'cake_list' %}">Smart Bake<span>A little slice of happiness</span></a>
+        <nav aria-label="Main navigation"><a href="#cakes">Our cakes</a><a href="#about">Our bakery</a></nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Made for your sweet moments</p>
+                <h1>Every celebration<br>deserves a cake.</h1>
+                <p>Find your next favourite, from rich chocolate classics to light and lovely celebration cakes.</p>
+                <a class="button" href="#cakes">Explore our cakes</a>
+            </div>
+            <div class="cake-art" aria-hidden="true"><div class="candle"></div><div class="icing"></div><div class="layer"></div><div class="plate"></div><span>Life tastes sweeter here.</span></div>
+        </section>
+        <section class="catalogue" id="cakes" aria-labelledby="cakes-title">
+            <div class="section-heading"><div><p class="eyebrow">Find your favourite</p><h2 id="cakes-title">Our cake collection</h2></div>
+                <form method="get" action="{% url 'cake_list' %}#cakes" role="search"><label for="search">Search cakes</label><div class="search"><input id="search" name="q" value="{{ query }}" maxlength="150" placeholder="Try chocolate…"><button type="submit">Search</button></div></form>
+            </div>
+            {% if query %}<p>Results for “{{ query }}” · <a href="{% url 'cake_list' %}#cakes">View all cakes</a></p>{% endif %}
+            <div class="cakes">
+                {% for cake in cakes %}
+                <article class="cake">
+                    {% if cake.image %}<img class="cake-image" src="{{ cake.image.url }}" alt="{{ cake.name }}" loading="lazy">{% else %}<div class="cake-placeholder" role="img" aria-label="Cake photo coming soon"><span>Smart Bake</span><small>Something sweet awaits</small></div>{% endif %}
+                    <div class="cake-copy"><h3>{{ cake.name }}</h3><p>{{ cake.description|linebreaksbr }}</p><div class="cake-bottom"><strong>₹{{ cake.price }}</strong><span>Available</span></div></div>
+                </article>
+                {% empty %}
+                <div class="empty"><h3>{% if query %}No cakes found{% else %}Something sweet is on its way{% endif %}</h3><p>{% if query %}Try another cake name or view our full collection.{% else %}Our collection is being prepared. Please check back soon.{% endif %}</p></div>
+                {% endfor %}
+            </div>
+            <p class="catalogue-note">Sample catalogue: prices and portion sizes are illustrative. Online ordering and payments are coming soon.</p>
+        </section>
+        <section class="about" id="about"><p class="eyebrow">Welcome to Smart Bake</p><h2>A reason to celebrate.<br>A slice to remember.</h2><p>Birthdays, milestones, or just because. Discover a cake to make your next gathering a little sweeter.</p></section>
+    </main>
+    <footer><a class="brand" href="{% url 'cake_list' %}">Smart Bake</a><p>For all of life's sweet moments.</p><p>&copy; {% now "Y" %} Smart Bake</p></footer>
+</body>
+</html>

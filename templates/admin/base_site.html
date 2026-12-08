@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Smart Bake Admin{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}?v=3">{% endblock %}
+{% block branding %}<a class="bakery-brand" href="{% url 'admin:index' %}"><span class="brand-icon" aria-hidden="true">SB</span><span>Smart Bake<small>BAKERY MANAGEMENT</small></span></a>{% endblock %}
+{% block nav-global %}{% if has_permission %}<aside class="bakery-nav" aria-label="Bakery navigation"><p class="nav-label">WORKSPACE</p><a href="{% url 'admin:index' %}" {% if request.resolver_match.url_name == 'index' %}class="current" aria-current="page"{% endif %}><span aria-hidden="true">&#9707;</span>Overview</a>{% if perms.shop.view_cake %}<a href="{% url 'admin:shop_cake_changelist' %}" {% if opts.model_name == 'cake' %}class="current"{% endif %}><span aria-hidden="true">&#9638;</span>Cake collection</a>{% endif %}{% if perms.shop.add_cake %}<a href="{% url 'admin:shop_cake_add' %}"><span aria-hidden="true">+</span>Add new cake</a>{% endif %}{% if perms.auth.view_user %}<p class="nav-label">ADMINISTRATION</p><a href="{% url 'admin:auth_user_changelist' %}"><span aria-hidden="true">&#9825;</span>Team members</a>{% endif %}<div class="nav-shop"><p>Made with care.<br>Managed with ease.</p><a href="{% url 'cake_list' %}">Open your shop <span aria-hidden="true">&nearr;</span></a></div></aside>{% endif %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block userlinks %}{% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Password</a> / {% endif %}<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>{% endblock %}

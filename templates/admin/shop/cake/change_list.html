@@ -1,0 +1,5 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<aside class="collection-guide"><strong>Keep your collection ready for customers</strong><p>Click a cake name to {% if has_change_permission %}edit its details or add a photo{% else %}view its details{% endif %}. Use search and filters to find a cake.{% if has_change_permission %} You can also change prices and availability in this list, then select <strong>Save</strong> below the table.{% endif %}</p><a href="{% url 'cake_list' %}">Preview the shop &nearr;</a></aside>
+{{ block.super }}
+{% endblock %}
