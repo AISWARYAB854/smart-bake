@@ -10,38 +10,109 @@
 </head>
 <body>
     <header class="navigation">
-        <a class="brand" href="{% url 'cake_list' %}">Smart Bake<span>A little slice of happiness</span></a>
-        <nav aria-label="Main navigation"><a href="#cakes">Our cakes</a><a href="#about">Our bakery</a></nav>
+        <a class="brand" href="{% url 'cake_list' %}" aria-label="Smart Bake home">
+            <span class="brand-mark">SB</span>
+            <span>Smart Bake<small>A little slice of happiness</small></span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#cakes">Our cakes</a>
+            <a href="#about">Our bakery</a>
+        </nav>
+        <a class="nav-cta" href="#cakes">Browse cakes <span aria-hidden="true">→</span></a>
     </header>
     <main>
         <section class="hero">
             <div class="hero-copy">
                 <p class="eyebrow">Made for your sweet moments</p>
-                <h1>Every celebration<br>deserves a cake.</h1>
-                <p>Find your next favourite, from rich chocolate classics to light and lovely celebration cakes.</p>
-                <a class="button" href="#cakes">Explore our cakes</a>
+                <h1>Life tastes<br><em>sweeter</em> here.</h1>
+                <p>Thoughtfully baked cakes for birthdays, milestones and all the moments worth celebrating.</p>
+                <div class="hero-actions">
+                    <a class="button" href="#cakes">Explore our cakes <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="#about">Meet Smart Bake</a>
+                </div>
+                <div class="hero-proof"><strong>{{ cake_count }}+</strong><span>fresh favourites<br>ready to discover</span></div>
             </div>
-            <div class="cake-art" aria-hidden="true"><div class="candle"></div><div class="icing"></div><div class="layer"></div><div class="plate"></div><span>Life tastes sweeter here.</span></div>
+            <div class="hero-visual" aria-label="A beautifully decorated celebration cake">
+                <div class="visual-shape"></div>
+                <div class="cake-art" aria-hidden="true">
+                    <div class="sparkles">✦ <span>✦</span> ✦</div>
+                    <div class="candle"><i></i></div>
+                    <div class="icing"><b></b><b></b><b></b><b></b><b></b></div>
+                    <div class="layer"></div>
+                    <div class="plate"></div>
+                    <p>Made with love</p>
+                </div>
+            </div>
+        </section>
+        <section class="promise" aria-label="Our promises">
+            <article><span aria-hidden="true">♡</span><div><strong>Baked with care</strong><small>Fresh, delightful creations</small></div></article>
+            <article><span aria-hidden="true">◇</span><div><strong>Celebration ready</strong><small>Perfect for every occasion</small></div></article>
+            <article><span aria-hidden="true">₹</span><div><strong>Honest pricing</strong><small>Clear prices, no surprises</small></div></article>
         </section>
         <section class="catalogue" id="cakes" aria-labelledby="cakes-title">
-            <div class="section-heading"><div><p class="eyebrow">Find your favourite</p><h2 id="cakes-title">Our cake collection</h2></div>
-                <form method="get" action="{% url 'cake_list' %}#cakes" role="search"><label for="search">Search cakes</label><div class="search"><input id="search" name="q" value="{{ query }}" maxlength="150" placeholder="Try chocolate…"><button type="submit">Search</button></div></form>
+            <div class="section-heading">
+                <div><p class="eyebrow">Find your favourite</p><h2 id="cakes-title">Our cake collection</h2></div>
+                <form method="get" action="{% url 'cake_list' %}#cakes" role="search">
+                    <div class="search">
+                        <label class="sr-only" for="search">Search cakes</label>
+                        <span aria-hidden="true">⌕</span>
+                        <input id="search" name="q" value="{{ query }}" maxlength="150" placeholder="Search cakes…">
+                        {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+                        <button type="submit">Search</button>
+                    </div>
+                </form>
             </div>
-            {% if query %}<p>Results for “{{ query }}” · <a href="{% url 'cake_list' %}#cakes">View all cakes</a></p>{% endif %}
+            <div class="catalogue-tools">
+                {% if query %}<p class="results-copy">Results for “{{ query }}” <a href="{% url 'cake_list' %}#cakes">Clear search</a></p>{% else %}<p class="results-copy"><strong>{{ cake_count }}</strong> delicious choices</p>{% endif %}
+                <form method="get" action="{% url 'cake_list' %}#cakes" class="sort-form">
+                    {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+                    <label for="sort">Sort by</label>
+                    <select id="sort" name="sort" onchange="this.form.submit()">
+                        <option value="" {% if not sort %}selected{% endif %}>Recommended</option>
+                        <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>Price: low to high</option>
+                        <option value="price_high" {% if sort == "price_high" %}selected{% endif %}>Price: high to low</option>
+                    </select>
+                </form>
+            </div>
             <div class="cakes">
                 {% for cake in cakes %}
                 <article class="cake">
-                    {% if cake.image %}<img class="cake-image" src="{{ cake.image.url }}" alt="{{ cake.name }}" loading="lazy">{% else %}<div class="cake-placeholder" role="img" aria-label="Cake photo coming soon"><span>Smart Bake</span><small>Something sweet awaits</small></div>{% endif %}
-                    <div class="cake-copy"><h3>{{ cake.name }}</h3><p>{{ cake.description|linebreaksbr }}</p><div class="cake-bottom"><strong>₹{{ cake.price }}</strong><span>Available</span></div></div>
+                    <div class="cake-media">
+                        {% if cake.image %}
+                        <img class="cake-image" src="{{ cake.image.url }}" alt="{{ cake.name }}" loading="lazy">
+                        {% else %}
+                        <div class="cake-placeholder" role="img" aria-label="{{ cake.name }} photo coming soon">
+                            <span>SB</span><small>Freshly made at Smart Bake</small>
+                        </div>
+                        {% endif %}
+                        <span class="availability">Available</span>
+                    </div>
+                    <div class="cake-copy">
+                        <p class="cake-kicker">Freshly baked</p>
+                        <h3>{{ cake.name }}</h3>
+                        <p class="cake-description">{{ cake.description|truncatewords:18 }}</p>
+                        <div class="cake-bottom"><div><small>From</small><strong>₹{{ cake.price }}</strong></div><a href="#order-note" aria-label="Enquire about {{ cake.name }}">Enquire <span aria-hidden="true">→</span></a></div>
+                    </div>
                 </article>
                 {% empty %}
                 <div class="empty"><h3>{% if query %}No cakes found{% else %}Something sweet is on its way{% endif %}</h3><p>{% if query %}Try another cake name or view our full collection.{% else %}Our collection is being prepared. Please check back soon.{% endif %}</p></div>
                 {% endfor %}
             </div>
-            <p class="catalogue-note">Sample catalogue: prices and portion sizes are illustrative. Online ordering and payments are coming soon.</p>
         </section>
-        <section class="about" id="about"><p class="eyebrow">Welcome to Smart Bake</p><h2>A reason to celebrate.<br>A slice to remember.</h2><p>Birthdays, milestones, or just because. Discover a cake to make your next gathering a little sweeter.</p></section>
+        <section class="about" id="about">
+            <div><p class="eyebrow">Welcome to Smart Bake</p><h2>A reason to celebrate.<br>A slice to remember.</h2></div>
+            <p>From intimate family celebrations to unforgettable milestones, we believe every cake should feel personal, joyful and delicious.</p>
+        </section>
+        <section class="order-note" id="order-note">
+            <p class="eyebrow">Planning a celebration?</p>
+            <h2>Let us help make it sweeter.</h2>
+            <a class="button" href="#cakes">Browse the collection <span aria-hidden="true">→</span></a>
+        </section>
     </main>
-    <footer><a class="brand" href="{% url 'cake_list' %}">Smart Bake</a><p>For all of life's sweet moments.</p><p>&copy; {% now "Y" %} Smart Bake</p></footer>
+    <footer>
+        <a class="brand footer-brand" href="{% url 'cake_list' %}"><span class="brand-mark">SB</span><span>Smart Bake<small>A little slice of happiness</small></span></a>
+        <p>For all of life's sweet moments.</p>
+        <p>&copy; {% now "Y" %} Smart Bake</p>
+    </footer>
 </body>
 </html>
